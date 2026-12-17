@@ -69,13 +69,17 @@ class InstallerTests(unittest.TestCase):
                      ".vim/plugins.vim", ".vim/autoload/pathogen.vim",
                      ".config/nvim/init.lua", ".config/nvim/nvim-pack-lock.json",
                      ".config/treehouse/config.toml", ".config/treehouse/post-create.sh",
-                     ".pi/agent/extensions/herdr-context.ts"]:
+                     ".pi/agent/extensions/herdr-context.ts", ".agents/AGENTS.md",
+                     ".claude/CLAUDE.md", ".copilot/instructions/shared-agents.instructions.md"]:
             self.assertTrue((self.home / path).is_file(), path)
         self.assertEqual((self.home / ".rspec-config").resolve(),
                          (self.home / ".rspec-config.rb").resolve())
         self.assertEqual((self.home / ".gitignore").resolve(),
                          self.repo / "packages/git/dot-gitignore")
-        for directory in [".config", ".config/nvim", ".vim", ".pi/agent/extensions", *SKILL_ROOTS]:
+        self.assertEqual((self.home / ".copilot/instructions/shared-agents.instructions.md").resolve(),
+                         (self.home / ".agents/AGENTS.md").resolve())
+        for directory in [".config", ".config/nvim", ".vim", ".pi/agent/extensions", ".agents",
+                          ".claude", ".copilot/instructions", *SKILL_ROOTS]:
             self.assertFalse((self.home / directory).is_symlink(), directory)
         before = snapshot(self.home)
         self.run_install()
@@ -85,6 +89,7 @@ class InstallerTests(unittest.TestCase):
         self.run_install("--restow")
         self.assertEqual(before, snapshot(self.home))
         self.assertFalse(any(p.name in (".git", ".stow-local-ignore", "AGENTS.md")
+                             and p != self.home / ".agents/AGENTS.md"
                              for p in self.home.rglob("*")))
         self.run_install("--unstow", "--dry-run")
         self.assertEqual(before, snapshot(self.home))

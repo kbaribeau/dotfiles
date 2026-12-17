@@ -399,6 +399,18 @@ canonical source/reference layout, coexistence behavior, and live-verification
 limits. The [ownership policy](#philosophy-skill-ownership) above defines the boundary
 between repository-owned personal skills and operator-managed third-party skills.
 
+## Shared agent instructions: Claude Code, Copilot
+
+[`packages/agents`](packages/agents) installs public rules as `~/.agents/AGENTS.md`.
+Claude Code reads it through the tracked `~/.claude/CLAUDE.md` imports; Copilot reads
+it through the tracked `~/.copilot/instructions/shared-agents.instructions.md` alias.
+
+Machine-specific or confidential rules belong in the target-only
+`~/.agents/AGENTS.local.md`, never in the package. Claude Code imports it by path.
+For Copilot, link it once per machine:
+`ln -s ../../.agents/AGENTS.local.md ~/.copilot/instructions/local-agents.instructions.md`.
+Create the file (it may be empty) on every machine that uses these instructions.
+
 ## Validation
 
 ```sh
