@@ -21,9 +21,10 @@ This rule does not authorize posting, retroactive edits to published content, or
 
 Whenever you mention a pull request or issue-tracker ticket (GitHub, Linear, etc.) to me, include its title along with the number.
 A bare number like "#1234" or "ABC-123" doesn't give me enough context.
+Put the title in parentheses after the linked number.
 
-- Pull requests: `[#1234](<url>) Fix date rounding in exports`
-- Tickets: `[ABC-123](<url>) Users can't update their address`
+- Pull requests: `[#1234](<url>) (Fix date rounding in exports)`
+- Tickets: `[ABC-123](<url>) (Users can't update their address)`
 
 This applies everywhere you mention one: chat replies, summaries, lists, plans and status updates.
 If you don't already have the title, look it up with `gh pr view` or the tracker's tools before replying.
